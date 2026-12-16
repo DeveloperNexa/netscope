@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=NETSCOPE
+GenericName=Network Assessment Workbench
+Comment=Network analysis and authorized penetration testing
+Exec=netscope
+Icon=netscope
+Terminal=false
+Categories=Network;Security;System;
+StartupWMClass=netscope

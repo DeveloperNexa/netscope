@@ -1,0 +1,34 @@
+# Maintainer: Nexa Developer
+pkgname=netscope
+pkgver=3.1
+pkgrel=2
+pkgdesc='Network traffic analysis and authorized assessment workbench (Qt GUI)'
+arch=('any')
+license=('custom')
+depends=('python' 'pyside6' 'python-scapy' 'libcap' 'shadow' 'polkit' 'xcb-util-cursor')
+install=netscope.install
+source=('main.py'
+        'capture_helper.py'
+        'netscope.svg'
+        'netscope.desktop'
+        'netscope.sh'
+        'netscope.install'
+        'refresh-cap'
+        'grant-access'
+        'netscope-python.hook'
+        'netscope.sysusers'
+        'README.md')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+package() {
+  install -Dm644 main.py                "$pkgdir/usr/lib/netscope/main.py"
+  install -Dm644 capture_helper.py      "$pkgdir/usr/lib/netscope/capture_helper.py"
+  install -Dm755 refresh-cap            "$pkgdir/usr/lib/netscope/refresh-cap"
+  install -Dm755 grant-access           "$pkgdir/usr/lib/netscope/grant-access"
+  install -Dm755 netscope.sh            "$pkgdir/usr/bin/netscope"
+  install -Dm644 netscope.desktop       "$pkgdir/usr/share/applications/netscope.desktop"
+  install -Dm644 netscope.svg           "$pkgdir/usr/share/icons/hicolor/scalable/apps/netscope.svg"
+  install -Dm644 netscope-python.hook   "$pkgdir/usr/share/libalpm/hooks/netscope-python.hook"
+  install -Dm644 netscope.sysusers      "$pkgdir/usr/lib/sysusers.d/netscope.conf"
+  install -Dm644 README.md              "$pkgdir/usr/share/doc/netscope/README.md"
+}

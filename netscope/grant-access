@@ -1,0 +1,15 @@
+#!/bin/sh
+# Run through pkexec by the "Grant access" button (or manually with sudo): gives the calling user capture permission.
+set -e
+U=""
+[ -n "${PKEXEC_UID:-}" ] && U="$(id -nu "$PKEXEC_UID")"
+[ -z "$U" ] && [ -n "${SUDO_USER:-}" ] && U="$SUDO_USER"
+if [ -z "$U" ] || [ "$U" = root ]; then echo "Run this as a normal user via pkexec/sudo." >&2; exit 1; fi
+/usr/lib/netscope/refresh-cap
+# make sure the capability really landed on the helper interpreter (setcap can silently be unsupported)
+if ! getcap /usr/lib/netscope/python-cap 2>/dev/null | grep -q cap_net_raw; then
+  echo "Could not set the capture capability on /usr/lib/netscope/python-cap (is libcap installed and does /usr support xattrs?)." >&2
+  exit 1
+fi
+gpasswd -a "$U" netscope >/dev/null
+echo "User '$U' can now capture packets."

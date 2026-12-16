@@ -1,0 +1,21 @@
+post_install() {
+  /usr/lib/netscope/refresh-cap || echo "WARNING: could not grant capture permission (is libcap installed and /usr on a filesystem with xattr support?)"
+  if [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != root ] && id "$SUDO_USER" >/dev/null 2>&1; then
+    gpasswd -a "$SUDO_USER" netscope >/dev/null && echo "==> User '$SUDO_USER' added to group 'netscope'. No log-out needed: NETSCOPE starts with the new group automatically."
+  else
+    echo "==> Capture permission: start NETSCOPE and press \"Grant access\" once (or run: sudo gpasswd -a USERNAME netscope)."
+  fi
+  echo "==> Start NETSCOPE from the application menu, or run: netscope"
+}
+
+post_upgrade() {
+  /usr/lib/netscope/refresh-cap || true
+}
+
+pre_remove() {
+  rm -f /usr/lib/netscope/python-cap
+}
+
+post_remove() {
+  echo "==> Group 'netscope' was left in place. Remove it with: sudo groupdel netscope"
+}

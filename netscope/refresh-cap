@@ -1,0 +1,10 @@
+#!/bin/sh
+# Creates a private copy of the Python interpreter that holds raw-socket capabilities, restricted to group "netscope".
+# Run by the package scripts and by a pacman hook whenever python is upgraded. The system Python is never modified.
+set -e
+APP=/usr/lib/netscope
+systemd-sysusers /usr/lib/sysusers.d/netscope.conf >/dev/null 2>&1 || true
+cp --remove-destination "$(readlink -f /usr/bin/python3)" "$APP/python-cap"
+chown root:netscope "$APP/python-cap"
+chmod 750 "$APP/python-cap"
+setcap cap_net_raw,cap_net_admin=eip "$APP/python-cap"

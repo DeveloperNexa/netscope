@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = python
+
+[Action]
+Description = Refreshing the NETSCOPE capture interpreter...
+When = PostTransaction
+Exec = /bin/sh -c '[ -x /usr/lib/netscope/refresh-cap ] && /usr/lib/netscope/refresh-cap || true'
